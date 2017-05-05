@@ -28,7 +28,7 @@ None
 
 Code: 200
 Content:
-#+BEGIN_SRC json
+#+BEGIN_SRC javascript
 [
   {
     timestamp : "2017-05-05T10:44:36+00:00", 
