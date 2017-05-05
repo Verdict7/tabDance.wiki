@@ -1,0 +1,274 @@
+* API v1
+
+** Get Tabs
+
+*** URL
+
+=/v1/tabs=
+
+*** Method:
+
+=GET=
+
+*** URL Params
+
+_Required:_
+
+None
+
+_Optional:_
+
+None
+
+*** Data Params
+
+None
+
+*** Success Response:
+
+Code: 200
+Content:
+#+BEGIN_SRC json
+[
+  {
+    timestamp : "2017-05-05T10:44:36+00:00", 
+    url : "https://google.com",
+    position : 1
+  }, ...
+]
+#+END_SRC
+
+*** Error Response:
+
+*** Sample Call:
+
+#+BEGIN_SRC javascript
+$.ajax({
+    url: "/v1/tabs",
+    dataType: "json",
+    type : "GET",
+    success : function(r) {
+      console.log(r);
+    }
+  });
+#+END_SRC
+
+*** Notes:
+
+Timestamp is used as unique identifier
+
+** Add one or multiple Tabs
+
+*** URL
+
+=/v1/tabs=
+
+*** Method:
+
+=PUT=
+
+*** URL Params
+
+_Required:_
+
+None
+
+_Optional:_
+
+None
+
+*** Data Params
+
+tabs=[tab-data]
+
+with tab-data as JSON:
+#+BEGIN_SRC json
+  [
+    {
+      url : <String>,
+      timestamp : <String, containig RFC 3339 timestamp>,
+      position : <Int>
+    }
+  ]
+#+END_SRC
+
+
+*** Success Response:
+
+Code: 200
+Content:
+#+BEGIN_SRC json
+#+END_SRC
+
+*** Error Response:
+
+- Code: 422 UNPROCESSABLE ENTRY 
+  Content: { error : "Tab data corrupt" }
+- The JSON describing the tabs is not complete
+
+*OR*
+
+- Code: 422 UNPROCESSABLE ENTRY 
+  Content: { error : "Not valid JSON" }
+
+*OR*
+
+- Code: 422 UNPROCESSABLE ENTRY 
+  Content: { error : "Timestamps not unique" }
+
+
+*** Sample Call:
+
+#+BEGIN_SRC javascript
+  $.ajax({
+    url: "/v1/tabs",
+    dataType: "json",
+    type : "PUT",
+      content : {
+        tabs : JSON.stringify([
+          {
+            timestamp : "2017-05-05T10:44:36+00:00", 
+            url : "https://google.com",
+            position : 1
+          },
+          {
+            timestamp : "2017-05-05T10:44:37+00:00", 
+            url : "https://google.de",
+            position : 2
+          }
+        ])
+    },
+    success : function(r) {
+      console.log(r);
+    }
+  });
+#+END_SRC
+
+*** Notes:
+
+The provided timestamps have to be unique.
+
+** Delete one or multiple Tabs
+
+*** URL
+
+=/tabs=
+
+*** Method:
+
+=DELETE=
+
+*** URL Params
+
+_Required:_
+
+None
+
+_Optional:_
+
+None
+
+*** Data Params
+
+tabs: [tab-data]
+
+with tab-data as JSON:
+#+BEGIN_SRC json
+  [
+    <timestamp>
+  ]
+#+END_SRC
+
+
+*** Success Response:
+
+Code: 200
+Content:
+#+BEGIN_SRC json
+
+#+END_SRC
+
+*** Error Response:
+
+*** Sample Call:
+
+#+BEGIN_SRC javascript
+  $.ajax({
+    url: "/tabs",
+    dataType: "json",
+    type : "DELETE",
+    content : {
+      tabs : JSON.stringify(["2017-05-05T10:44:36+00:00", "2017-05-05T10:44:37+00:00"])
+    },
+    success : function(r) {
+      console.log(r);
+    }
+  });
+#+END_SRC
+
+*** Notes:
+
+** Update one or multiple Tabs
+*** URL
+
+=/tabs=
+
+*** Method:
+
+=PUT=
+
+*** URL Params
+
+_Required:_
+
+None
+
+_Optional:_
+
+None
+
+*** Data Params
+
+tabs: [tab-data]
+
+with tab-data as JSON:
+#+BEGIN_SRC json
+  [
+    {
+      url : <String>,
+      timestamp : <String, containig RFC 3339 timestamp>,
+      position : <Int>
+    }
+  ]
+#+END_SRC
+
+*** Success Response:
+
+Code: 200
+Content:
+#+BEGIN_SRC json
+
+#+END_SRC
+
+*** Error Response:
+
+- Code: 422 UNPROCESSABLE ENTRY 
+  Content: { error : "Not valid JSON" }
+
+*** Sample Call:
+
+#+BEGIN_SRC javascript
+$.ajax({
+    url: "/tabs",
+    dataType: "json",
+    type : "PUT",
+    success : function(r) {
+      console.log(r);
+    }
+  });
+#+END_SRC
+
+*** Notes:
+
+Tab-data may be incomplete.
+
