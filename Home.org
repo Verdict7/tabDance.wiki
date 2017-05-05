@@ -1,1 +1,3 @@
 Welcome to the tabDance wiki!
+
+API-Documentation is [[https://github.com/Verdict7/tabDance/wiki/API V1][here]].
