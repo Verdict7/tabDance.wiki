@@ -80,9 +80,7 @@ None
 
 *** Data Params
 
-tabs=[tab-data]
-
-with tab-data as JSON:
+Data is transmitted as the Body, Raw JSON(application/json).
 #+BEGIN_SRC javascript
   [
     {
@@ -119,8 +117,7 @@ Content:
     url: "/v1/tabs",
     dataType: "json",
     type : "POST",
-      content : {
-        tabs : JSON.stringify([
+      data : JSON.stringify([
           {
             timestamp : "2017-05-04T19:45+02:00", 
             url : "https://google.com",
@@ -131,8 +128,7 @@ Content:
             url : "https://google.de",
             position : 2
           }
-        ])
-    },
+        ]),
     success : function(r) {
       console.log(r);
     }
@@ -166,9 +162,7 @@ None
 
 *** Data Params
 
-tabs: [tab-data]
-
-with tab-data as JSON:
+Data is transmitted as the Body, Raw JSON(application/json).
 #+BEGIN_SRC javascript
   [
     <timestamp>
@@ -193,9 +187,7 @@ Content:
     url: "/tabs",
     dataType: "json",
     type : "DELETE",
-    content : {
-      tabs : JSON.stringify(["2017-05-04T19:45+02:00", "2017-05-04T19:46+02:00"])
-    },
+    data : JSON.stringify(["2017-05-04T19:45+02:00", "2017-05-04T19:46+02:00"]),
     success : function(r) {
       console.log(r);
     }
@@ -225,9 +217,7 @@ None
 
 *** Data Params
 
-tabs: [tab-data]
-
-with tab-data as JSON:
+Data is transmitted as the Body, Raw JSON(application/json).
 #+BEGIN_SRC javascript
   [
     {
@@ -258,6 +248,7 @@ $.ajax({
     url: "/tabs",
     dataType: "json",
     type : "PUT",
+    data : JSON.stringify([{ url : "https://google.de", timestamp : "2017-05-05T19:46+02:00", position: 3 }]),
     success : function(r) {
       console.log(r);
     }
@@ -266,5 +257,5 @@ $.ajax({
 
 *** Notes:
 
-Tab-data may be incomplete.
+Tab-data may not be incomplete.
 
