@@ -32,7 +32,7 @@ Content:
 #+BEGIN_SRC javascript
 [
   {
-    timestamp : "2017-05-05T10:44:36+00:00", 
+    timestamp : "2017-05-04T19:45+02:00", 
     url : "https://google.com",
     position : 1
   }, ...
@@ -87,7 +87,7 @@ with tab-data as JSON:
   [
     {
       url : <String>,
-      timestamp : <String, containig RFC 3339 timestamp>,
+      timestamp : <String, containig ISO 8601 timestamp>,
       position : <Int>
     }
   ]
@@ -103,19 +103,13 @@ Content:
 
 *** Error Response:
 
-- Code: 422 UNPROCESSABLE ENTRY 
-  Content: { error : "Tab data corrupt" }
-- The JSON describing the tabs is not complete
+- Code: 400 BAD REQUEST 
+  Content: the reason, hopefully
 
 *OR*
 
-- Code: 422 UNPROCESSABLE ENTRY 
-  Content: { error : "Not valid JSON" }
-
-*OR*
-
-- Code: 422 UNPROCESSABLE ENTRY 
-  Content: { error : "Timestamps not unique" }
+- Code: 409 UNPROCESSABLE ENTRY 
+  Content: { error : "Timestamps or positions not unique" }
 
 
 *** Sample Call:
@@ -128,12 +122,12 @@ Content:
       content : {
         tabs : JSON.stringify([
           {
-            timestamp : "2017-05-05T10:44:36+00:00", 
+            timestamp : "2017-05-04T19:45+02:00", 
             url : "https://google.com",
             position : 1
           },
           {
-            timestamp : "2017-05-05T10:44:37+00:00", 
+            timestamp : "2017-05-04T19:46+02:00", 
             url : "https://google.de",
             position : 2
           }
@@ -199,7 +193,7 @@ Content:
     dataType: "json",
     type : "DELETE",
     content : {
-      tabs : JSON.stringify(["2017-05-05T10:44:36+00:00", "2017-05-05T10:44:37+00:00"])
+      tabs : JSON.stringify(["2017-05-04T19:45+02:00", "2017-05-04T19:46+02:00"])
     },
     success : function(r) {
       console.log(r);
@@ -237,7 +231,7 @@ with tab-data as JSON:
   [
     {
       url : <String>,
-      timestamp : <String, containig RFC 3339 timestamp>,
+      timestamp : <String, containig ISO 8601 timestamp>,
       position : <Int>
     }
   ]
@@ -253,8 +247,8 @@ Content:
 
 *** Error Response:
 
-- Code: 422 UNPROCESSABLE ENTRY 
-  Content: { error : "Not valid JSON" }
+- Code: 400 BAD REQUEST 
+  Content: the reason, hopefully
 
 *** Sample Call:
 
