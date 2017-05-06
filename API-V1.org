@@ -66,7 +66,7 @@ Timestamp is used as unique identifier
 
 *** Method:
 
-=PUT=
+=POST=
 
 *** URL Params
 
@@ -124,7 +124,7 @@ Content:
   $.ajax({
     url: "/v1/tabs",
     dataType: "json",
-    type : "PUT",
+    type : "POST",
       content : {
         tabs : JSON.stringify([
           {
