@@ -56,7 +56,7 @@ $.ajax({
 
 *** Notes:
 
-Timestamp is used as unique identifier
+- Timestamp is used as unique identifier
 
 ** Add one or multiple Tabs
 
@@ -141,7 +141,8 @@ Content:
 
 *** Notes:
 
-The provided timestamps have to be unique.
+- The provided timestamps have to be unique
+- Positions must be unique over the complete database
 
 ** Delete one or multiple Tabs
 
