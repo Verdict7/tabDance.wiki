@@ -46,6 +46,7 @@ Content:
 #+BEGIN_SRC javascript
 $.ajax({
     url: "/v1/tabs",
+    contentType:"application/json; charset=utf-8",
     dataType: "json",
     type : "GET",
     success : function(r) {
@@ -115,6 +116,7 @@ Content:
 #+BEGIN_SRC javascript
   $.ajax({
     url: "/v1/tabs",
+    contentType:"application/json; charset=utf-8",
     dataType: "json",
     type : "POST",
       data : JSON.stringify([
@@ -185,6 +187,7 @@ Content:
 #+BEGIN_SRC javascript
   $.ajax({
     url: "/tabs",
+    contentType:"application/json; charset=utf-8",
     dataType: "json",
     type : "DELETE",
     data : JSON.stringify(["2017-05-04T19:45+02:00", "2017-05-04T19:46+02:00"]),
@@ -246,6 +249,7 @@ Content:
 #+BEGIN_SRC javascript
 $.ajax({
     url: "/tabs",
+    contentType:"application/json; charset=utf-8",
     dataType: "json",
     type : "PUT",
     data : JSON.stringify([{ url : "https://google.de", timestamp : "2017-05-05T19:46+02:00", position: 3 }]),
